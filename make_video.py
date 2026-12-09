@@ -10,6 +10,9 @@ familiar, and chrome title cards. A synth-pad score is composed in code.
 Everything is deterministic: fixed seed, no clocks, no randomness at
 render time. Running twice produces a byte-identical MP4.
 
+Encode: x264 CRF 25 (single-threaded) so video.mp4 stays under the
+25MB GitHub web-upload cap; visuals, shots, and audio are unchanged.
+
 Usage: python3 make_video.py [output.mp4]
 Needs: Pillow, numpy, ffmpeg on PATH.
 """
@@ -511,7 +514,7 @@ def main():
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
         "-r", str(FPS), "-i", "-",
         "-i", wav_path,
-        "-c:v", "libx264", "-preset", "fast", "-crf", "19",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "25",
         "-threads", "1", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
         "-t", str(SHOT_SECONDS * N_SHOTS),
